@@ -56,9 +56,11 @@ These keybindings are active inside the popup.
 | `<C-h>` | Either | Move focus to the diff buffer |
 | `<C-l>` | Either | Move focus to the comments buffer |
 | `<leader>x` | Comments | Export all comment blocks to clipboard (configurable) |
-| `q` | Either | Close the popup (standard nvim quit) |
+| `q` | Either | Quit. If there are comment blocks, prompts for confirmation (`y`/`Y` to confirm, anything else cancels) before copying them to the clipboard and closing the popup. With no comments, quits immediately. |
 
 When a visual selection is made in the diff buffer and `<CR>` is pressed, a comment block is appended to the comments buffer containing the selected diff lines in a fenced code block, anchored to the file and line range. The cursor moves to the comments buffer in insert mode so you can type your note immediately.
+
+If the clipboard write fails when quitting via `q`, the quit is aborted (the popup stays open) so the comments aren't lost.
 
 ## Repo Picker
 

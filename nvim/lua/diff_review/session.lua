@@ -121,6 +121,30 @@ function M.export()
   )
 end
 
+function M.quit()
+  local serialize = require("diff_review.serialize")
+  local result = serialize.collect(state.comments_buf)
+
+  if result.count > 0 then
+    local choice = vim.fn.confirm("Copy comments to clipboard and quit?", "&Yes\n&No", 2)
+    if choice ~= 1 then
+      return
+    end
+
+    local clipboard = require("diff_review.clipboard")
+    local ok, err = clipboard.write(result.text)
+    if not ok then
+      vim.notify(
+        "diff-review: clipboard write failed: " .. (err or "unknown") .. " -- aborting quit",
+        vim.log.levels.ERROR
+      )
+      return
+    end
+  end
+
+  vim.cmd("qa!")
+end
+
 function M.start(diff_buf)
   state.diff_buf = diff_buf
 
@@ -155,9 +179,11 @@ function M.start(diff_buf)
   vim.keymap.set("n", "<C-l>", "<cmd>wincmd l<CR>", { buffer = diff_buf, silent = true })
   vim.keymap.set("x", "<C-h>", "<Esc><cmd>wincmd h<CR>", { buffer = diff_buf, silent = true })
   vim.keymap.set("x", "<C-l>", "<Esc><cmd>wincmd l<CR>", { buffer = diff_buf, silent = true })
+  vim.keymap.set("n", "q", M.quit, { buffer = diff_buf, silent = true })
 
   vim.keymap.set("n", "<C-h>", "<cmd>wincmd h<CR>", { buffer = comments_buf, silent = true })
   vim.keymap.set("n", "<C-l>", "<cmd>wincmd l<CR>", { buffer = comments_buf, silent = true })
+  vim.keymap.set("n", "q", M.quit, { buffer = comments_buf, silent = true })
 
   vim.api.nvim_create_user_command("DiffReviewExport", function()
     M.export()
