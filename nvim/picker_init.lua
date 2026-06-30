@@ -19,7 +19,7 @@ vim.fn.jobstart(
     on_stdout = function(_, data)
       for _, line in ipairs(data) do
         if line ~= "" then
-          table.insert(repos, line:gsub("/.git$", ""))
+          table.insert(repos, (line:gsub("/.git$", "")))
         end
       end
     end,
