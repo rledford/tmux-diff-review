@@ -143,7 +143,7 @@ Increase this value if your repositories are nested deeper than five levels from
 
 When a long-running agent is launched in a tmux pane and switches to a different working directory internally (e.g., into a worktree), the pane's `#{pane_current_path}` still reflects the shell's launch directory. To follow the agent's actual working directory, configure the agent to invoke the bundled hook script whenever its cwd changes.
 
-The hook script is at `scripts/cwd_hook.sh`. It reads a JSON payload on stdin, extracts the `cwd` field, and writes it to `~/.cache/tmux-diff-review/<pane_id>.cwd`. The plugin reads that file on each invocation and falls back to `#{pane_current_path}` when it is absent or stale.
+The hook script is at `scripts/cwd_hook.sh`. It reads a JSON payload on stdin, extracts the `cwd` field, and writes it to `~/.cache/tmux-diff-review/<pane_id>.cwd`, where `<pane_id>` comes from the `TMUX_PANE` environment variable inherited from the pane the agent is running in. The plugin reads that file on each invocation and falls back to `#{pane_current_path}` when it is absent or stale.
 
 ### Claude Code
 

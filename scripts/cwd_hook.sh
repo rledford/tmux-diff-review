@@ -4,10 +4,9 @@ SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 
 payload="$(cat)"
 
-pane_id="$(printf '%s\n' "$payload" | sed -n 's/.*"pane_id"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' | head -1)"
 cwd="$(printf '%s\n' "$payload" | sed -n 's/.*"cwd"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' | head -1)"
 
-clean_id="${pane_id#%}"
+clean_id="${TMUX_PANE#%}"
 
 if [ -n "$clean_id" ] && [ -n "$cwd" ]; then
   cache_dir="$(_diff_review_cache_dir)"
